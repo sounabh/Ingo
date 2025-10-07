@@ -1,0 +1,278 @@
+@import "tailwindcss";
+@import "@daveyplate/better-auth-ui/css";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans:
+    var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+@keyframes gradient-x {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient-x {
+  background-size: 200% 200%;
+  animation: gradient-x 15s ease infinite;
+}
+
+@keyframes mango-float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(5deg);
+  }
+}
+
+.animate-mango-float {
+  animation: mango-float 4s ease-in-out infinite;
+}
+
+/* Smooth transitions */
+* {
+  transition: all 0.3s ease;
+}
+
+/* Custom mango-themed scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: linear-gradient(180deg, #fff7ed, #ffedd5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(45deg, #fb923c, #f59e0b, #eab308);
+  border-radius: 4px;
+  box-shadow: inset 0 1px 2px rgba(139, 69, 19, 0.2);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(45deg, #ea580c, #d97706, #ca8a04);
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  /* Mango Light Theme */
+  --radius: 0.75rem;
+  --background: #fff7ed; /* Mango cream */
+  --foreground: #3b2f1b; /* Dark brown text */
+  --card: #ffffff;
+  --card-foreground: #3b2f1b;
+  --popover: #ffffff;
+  --popover-foreground: #3b2f1b;
+  --primary: #f59e0b; /* Mango orange */
+  --primary-foreground: #ffffff;
+  --secondary: #ffedd5; /* Light mango */
+  --secondary-foreground: #3b2f1b;
+  --muted: #fef3c7; /* Pale mango */
+  --muted-foreground: #8b4513; /* Medium brown */
+  --accent: #fb923c; /* Vibrant mango */
+  --accent-foreground: #ffffff;
+  --destructive: #dc2626;
+  --border: #fcd34d; /* Mango yellow border */
+  --input: #fffbeb; /* Very light mango */
+  --ring: #f59e0b;
+  --chart-1: #f59e0b;
+  --chart-2: #fb923c;
+  --chart-3: #eab308;
+  --chart-4: #fbbf24;
+  --chart-5: #fcd34d;
+  --sidebar: #fef3c7;
+  --sidebar-foreground: #3b2f1b;
+  --sidebar-primary: #f59e0b;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ffedd5;
+  --sidebar-accent-foreground: #3b2f1b;
+  --sidebar-border: #fcd34d;
+  --sidebar-ring: #f59e0b;
+}
+
+.dark {
+  /* Mango Dark Theme */
+  --background: #1a1611; /* Dark brown */
+  --foreground: #fff7ed; /* Light mango cream */
+  --card: #2d1b0e; /* Darker brown */
+  --card-foreground: #fff7ed;
+  --popover: #2d1b0e;
+  --popover-foreground: #fff7ed;
+  --primary: #f59e0b; /* Bright mango */
+  --primary-foreground: #1a1611;
+  --secondary: #3b2f1b; /* Medium brown */
+  --secondary-foreground: #ffedd5;
+  --muted: #2d1b0e;
+  --muted-foreground: #a16207; /* Muted mango */
+  --accent: #fb923c;
+  --accent-foreground: #1a1611;
+  --destructive: #ef4444;
+  --border: #8b4513; /* Brown border */
+  --input: #3b2f1b;
+  --ring: #f59e0b;
+  --chart-1: #f59e0b;
+  --chart-2: #fb923c;
+  --chart-3: #eab308;
+  --chart-4: #fbbf24;
+  --chart-5: #fcd34d;
+  --sidebar: #2d1b0e;
+  --sidebar-foreground: #fff7ed;
+  --sidebar-primary: #f59e0b;
+  --sidebar-primary-foreground: #1a1611;
+  --sidebar-accent: #3b2f1b;
+  --sidebar-accent-foreground: #ffedd5;
+  --sidebar-border: #8b4513;
+  --sidebar-ring: #f59e0b;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings:
+      "rlig" 1,
+      "calt" 1;
+  }
+}
+
+/* Custom mango-themed components */
+.mango-gradient {
+  background: linear-gradient(
+    135deg,
+    #fff7ed 0%,
+    #ffedd5 25%,
+    #fef3c7 50%,
+    #fbbf24 75%,
+    #f59e0b 100%
+  );
+}
+
+.mango-gradient-dark {
+  background: linear-gradient(
+    135deg,
+    #1a1611 0%,
+    #2d1b0e 25%,
+    #3b2f1b 50%,
+    #8b4513 75%,
+    #a16207 100%
+  );
+}
+
+.mango-text-gradient {
+  background: linear-gradient(135deg, #f59e0b, #fb923c, #eab308);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.mango-shadow {
+  box-shadow:
+    0 4px 6px -1px rgba(245, 158, 11, 0.1),
+    0 2px 4px -1px rgba(245, 158, 11, 0.06);
+}
+
+.mango-shadow-lg {
+  box-shadow:
+    0 10px 15px -3px rgba(245, 158, 11, 0.1),
+    0 4px 6px -2px rgba(245, 158, 11, 0.05);
+}
+
+/* Mango button styles */
+.btn-mango {
+  @apply bg-primary text-primary-foreground hover:bg-accent shadow-lg transition-all duration-300 hover:shadow-xl;
+  background: linear-gradient(135deg, #f59e0b, #fb923c);
+}
+
+.btn-mango:hover {
+  background: linear-gradient(135deg, #ea580c, #f59e0b);
+  transform: translateY(-1px);
+}
+
+/* Mango input styles */
+.input-mango {
+  @apply bg-input border-border focus:border-primary focus:ring-ring/20 border-2 transition-all duration-300 focus:ring-2;
+}
+
+.input-mango:focus {
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+}
+
+
+
+
+
+
+
+
+@layer base {
+  :root {
+    --sidebar: #fef3c7; /* Pale mango */
+    --sidebar-foreground: #3b2f1b; /* Dark brown text */
+    --sidebar-primary: #f59e0b; /* Mango orange */
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #ffedd5; /* Light mango */
+    --sidebar-accent-foreground: #3b2f1b;
+    --sidebar-border: #fcd34d; /* Mango yellow border */
+    --sidebar-ring: #f59e0b;
+  }
+
+  .dark {
+    --sidebar: #2d1b0e; /* Darker brown */
+    --sidebar-foreground: #fff7ed; /* Light mango cream */
+    --sidebar-primary: #f59e0b; /* Bright mango */
+    --sidebar-primary-foreground: #1a1611;
+    --sidebar-accent: #3b2f1b; /* Medium brown */
+    --sidebar-accent-foreground: #ffedd5;
+    --sidebar-border: #8b4513; /* Brown border */
+    --sidebar-ring: #f59e0b;
+  }
+}
