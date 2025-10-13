@@ -10,26 +10,34 @@ import { authClient } from "~/lib/auth-client";
 
 export function Providers({ children }: { children: ReactNode }) {
   const router = useRouter();
-  const session = authClient.useSession();
 
   return (
     <AuthUIProvider
       authClient={authClient}
       navigate={router.push}
       replace={router.replace}
-      onSessionChange={() => {
-        // Clear router cache (protected routes)
+      onSessionChange={async () => {
+        // Get updated session
+        const sessionResult = await authClient.getSession();
+
+        // Check if sessionResult contains user
+        const session = "data" in sessionResult ? sessionResult.data : null;
+
+        // Refresh router cache for protected routes
         router.refresh();
+        console.log('====================================');
+        console.log(session,"provider.cc");
+        console.log('====================================');
 
         try {
-          if (session.data?.user && typeof window !== "undefined") {
-            const currentpath = window.location.pathname;
-            if (currentpath.startsWith("/auth/")) {
+          if (session?.user && typeof window !== "undefined") {
+            const currentPath = window.location.pathname;
+            if (currentPath.startsWith("/auth/")) {
               router.push("/dashboard");
             }
           }
         } catch (error) {
-          console.log("session checked failed", error);
+          console.log("session check failed", error);
         }
       }}
       Link={Link}
